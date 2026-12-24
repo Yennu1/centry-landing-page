@@ -521,6 +521,7 @@ body {
   mask-image: linear-gradient(to bottom, transparent, #000 9%, #000 91%, transparent);
 }
 
+/* Solid, so faces never show through the text */
 .hero-card {
   background: #FFFFFF;
   border: 1px solid rgba(18, 26, 62, 0.06);
