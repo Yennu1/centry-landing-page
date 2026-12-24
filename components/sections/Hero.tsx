@@ -5,7 +5,7 @@ import HeroPhotos from "./HeroPhotos";
 // Relative bar heights for the attendance card. Illustrative, not real data.
 const ATTENDANCE = [46, 54, 50, 63, 70, 84];
 
-export default function Hero() {
+export default function Hero({ photosBehindMenu = false }: { photosBehindMenu?: boolean }) {
   // Entrances are CSS, so the hero is visible before any JavaScript loads
   return (
     <section className="hero relative overflow-hidden rounded-b-[2rem] md:rounded-b-[2.75rem]">
@@ -49,7 +49,10 @@ export default function Hero() {
         {/* Moving photos with Centry cards in front */}
         <div className="relative h-[500px] lg:h-full">
           <div className="absolute inset-0 lg:top-[72px]">
-            <HeroPhotos />
+            {/* A frosted menu needs something moving behind it, so the photos run to the top */}
+            <div className={`absolute inset-0 ${photosBehindMenu ? "hero-photos-tall lg:-top-[72px]" : ""}`}>
+              <HeroPhotos />
+            </div>
             <p className="absolute right-0 -bottom-7 z-10 text-[0.68rem] text-[#5A6180] lg:right-auto lg:bottom-6 lg:-left-36">
               Cards show sample data
             </p>

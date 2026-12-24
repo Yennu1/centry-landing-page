@@ -521,6 +521,24 @@ body {
   mask-image: linear-gradient(to bottom, transparent, #000 9%, #000 91%, transparent);
 }
 
+/* Tall columns fade only at the bottom; the menu sits over their top */
+@media (min-width: 1024px) {
+  .hero-photos-tall .hero-photos {
+    -webkit-mask-image: linear-gradient(to bottom, #000 91%, transparent);
+    mask-image: linear-gradient(to bottom, #000 91%, transparent);
+  }
+}
+
+/* Frosted glass used by the floating menu */
+.glass-pill {
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.62);
+  -webkit-backdrop-filter: blur(18px) saturate(1.5);
+  backdrop-filter: blur(18px) saturate(1.5);
+  box-shadow: 0 10px 30px -12px rgba(18, 26, 62, 0.22), 0 0 0 1px rgba(18, 26, 62, 0.05);
+}
+
 /* Solid, so faces never show through the text */
 .hero-card {
   background: #FFFFFF;
