@@ -1,144 +1,75 @@
 "use client";
 
 import Link from "next/link";
-import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "motion/react";
+import { ArrowUpRight } from "lucide-react";
 import CentryLogo from "@/components/ui/CentryLogo";
-import StaggeredMenu, { StaggeredMenuItem } from "@/components/ui/StaggeredMenu";
+import StaggeredMenu from "@/components/ui/StaggeredMenu";
 import { NAV_LINKS } from "@/lib/constants";
 
-const STAGGERED_ITEMS: StaggeredMenuItem[] = NAV_LINKS.map((l) => ({
+const MENU_ITEMS = NAV_LINKS.map((l) => ({
   label: l.label,
   ariaLabel: `Go to ${l.label}`,
   link: l.href,
 }));
 
+const FOCUS =
+  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4563EA]";
+
+// Belongs to the hero: it scrolls away with the page instead of following it
 export default function Navbar() {
-  const [hoveredLink, setHoveredLink] = useState<string | null>(null);
-  const [scrolled, setScrolled] = useState(false);
-
-  useEffect(() => {
-    // Bar appears once the user leaves the hero; disappears when they return to top.
-    // Polled via rAF so it works with native scroll, Lenis smooth scroll, and
-    // programmatic scrolling alike (a plain 'scroll' listener can miss Lenis).
-    const THRESHOLD = 80;
-    let raf = 0;
-    let last = false;
-    const tick = () => {
-      const y = window.scrollY || document.documentElement.scrollTop || 0;
-      const next = y > THRESHOLD;
-      if (next !== last) {
-        last = next;
-        setScrolled(next);
-      }
-      raf = requestAnimationFrame(tick);
-    };
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
-  }, []);
-
   return (
     <>
-      {/* ─────────── DESKTOP NAVBAR ─────────── */}
-      <header className="fixed top-0 left-0 right-0 z-50 hidden lg:block">
-        <div className="relative">
-          {/* Frosted white bar that slides in on scroll */}
-          <motion.div
-            aria-hidden
-            className="absolute inset-0 border-b border-[#121A3E]/[0.08] backdrop-blur-xl"
-            style={{ background: "rgba(255,255,255,0.88)", transformOrigin: "top" }}
-            initial={false}
-            animate={{
-              opacity: scrolled ? 1 : 0,
-              y: scrolled ? 0 : -12,
-            }}
-            transition={{ duration: 0.4, ease: [0.25, 0.46, 0.45, 0.94] }}
-          />
-
-          {/* Nav contents — always visible, sitting above the bar */}
-          <nav
-            className="relative flex items-center"
-            style={{ maxWidth: "1240px", marginLeft: "auto", marginRight: "auto", height: "72px", paddingLeft: "32px", paddingRight: "32px" }}
+      <header
+        className="pointer-events-none absolute inset-x-0 top-4 z-50 hidden lg:block"
+        style={{ fontFamily: "'Manrope', sans-serif" }}
+      >
+        <nav className="relative mx-auto flex h-[52px] max-w-[1240px] items-stretch justify-between px-8 *:pointer-events-auto">
+          <Link
+            href="/"
+            aria-label="Centry home"
+            className={`glass-pill -ml-3 flex items-center pr-5 pl-3 ${FOCUS}`}
           >
-            {/* Logo — left */}
-            <Link href="/" aria-label="Centry home" className="shrink-0">
-              <CentryLogo size="md" tone="brand" />
-            </Link>
+            <CentryLogo size="md" tone="brand" />
+          </Link>
 
-            {/* Nav links — centered across the middle */}
-            <ul
-              className="absolute left-1/2 -translate-x-1/2 flex items-center"
-              style={{ gap: "4px" }}
-              onMouseLeave={() => setHoveredLink(null)}
+          <ul className="glass-pill absolute inset-y-0 left-1/2 flex -translate-x-1/2 items-center px-1.5">
+            {NAV_LINKS.map((link) => (
+              <li key={link.href}>
+                <Link
+                  href={link.href}
+                  className={`flex h-10 items-center rounded-full px-4 text-[0.88rem] font-semibold text-[#121A3E] transition-colors duration-200 hover:bg-white/80 ${FOCUS}`}
+                >
+                  {link.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+
+          <div className="glass-pill -mr-3 flex items-center gap-1 px-1.5">
+            <Link
+              href="https://app.centrycms.com"
+              className={`flex h-10 items-center rounded-full px-4 text-[0.88rem] font-semibold text-[#121A3E] transition-colors duration-200 hover:bg-white/80 ${FOCUS}`}
             >
-              {NAV_LINKS.map((link) => (
-                <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    onMouseEnter={() => setHoveredLink(link.href)}
-                    className="relative text-[#4A5273] hover:text-[#121A3E] transition-colors duration-200"
-                    style={{ fontFamily: "'Manrope', sans-serif", fontSize: "0.86rem", fontWeight: 500, padding: "8px 14px" }}
-                  >
-                    {link.label}
-                    <AnimatePresence>
-                      {hoveredLink === link.href && (
-                        <motion.span
-                          layoutId="nav-hover-underline"
-                          className="absolute left-3 right-3 rounded-full bg-[#4F6BED]"
-                          style={{ bottom: "1px", height: "2px" }}
-                          initial={{ opacity: 0 }}
-                          animate={{ opacity: 1 }}
-                          exit={{ opacity: 0 }}
-                          transition={{ type: "spring", stiffness: 400, damping: 32, opacity: { duration: 0.15 } }}
-                        />
-                      )}
-                    </AnimatePresence>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-
-            {/* CTAs — right, compact */}
-            <div className="flex items-center shrink-0" style={{ gap: "8px", marginLeft: "auto" }}>
-              <Link
-                href="https://app.centrycms.com"
-                className="text-[#121A3E] hover:text-[#3F59D6] transition-colors duration-200"
-                style={{ fontFamily: "'Manrope', sans-serif", fontSize: "0.8rem", fontWeight: 500, padding: "6px 12px" }}
-              >
-                Sign In
-              </Link>
-              <Link
-                href="https://app.centrycms.com"
-                className="text-white transition-colors duration-200"
-                style={{
-                  fontFamily: "'Manrope', sans-serif",
-                  fontSize: "0.8rem",
-                  fontWeight: 600,
-                  padding: "7px 16px",
-                  borderRadius: "999px",
-                  background: "#4F6BED",
-                }}
-              >
-                Get Started
-              </Link>
-            </div>
-          </nav>
-        </div>
+              Sign In
+            </Link>
+            <Link
+              href="https://app.centrycms.com"
+              className={`flex h-10 items-center gap-1.5 rounded-full bg-[#4563EA] pr-3.5 pl-4 text-[0.88rem] font-semibold text-white transition-colors duration-200 hover:bg-[#3450CF] ${FOCUS}`}
+            >
+              Get Started
+              <ArrowUpRight className="size-4" strokeWidth={2.2} />
+            </Link>
+          </div>
+        </nav>
       </header>
 
-      {/* ─────────── MOBILE NAVBAR (StaggeredMenu) ─────────── */}
-      <div className="lg:hidden">
+      <div className="pointer-events-none absolute inset-x-0 top-0 z-50 h-svh overflow-hidden lg:hidden">
         <StaggeredMenu
           position="right"
-          isFixed
-          items={STAGGERED_ITEMS}
-          displaySocials={false}
-          displayItemNumbering
+          items={MENU_ITEMS}
           colors={["#1B2352", "#4F6BED"]}
-          accentColor="#4F6BED"
           menuButtonColor="#121A3E"
           openMenuButtonColor="#121A3E"
-          changeMenuColorOnOpen
         />
       </div>
     </>

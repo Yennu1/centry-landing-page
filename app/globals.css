@@ -521,9 +521,9 @@ body {
   mask-image: linear-gradient(to bottom, transparent, #000 9%, #000 91%, transparent);
 }
 
-/* Tall columns fade only at the bottom; the menu sits over their top */
+/* On desktop the columns run to the top edge, so they fade only at the bottom */
 @media (min-width: 1024px) {
-  .hero-photos-tall .hero-photos {
+  .hero-photos {
     -webkit-mask-image: linear-gradient(to bottom, #000 91%, transparent);
     mask-image: linear-gradient(to bottom, #000 91%, transparent);
   }

@@ -24,9 +24,6 @@ export interface StaggeredMenuProps {
   menuButtonColor?: string;
   openMenuButtonColor?: string;
   accentColor?: string;
-  isFixed?: boolean;
-  /** Header becomes a frosted rounded bar set in from the edges */
-  floatingHeader?: boolean;
   changeMenuColorOnOpen?: boolean;
   closeOnClickAway?: boolean;
   onMenuOpen?: () => void;
@@ -45,8 +42,6 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
   openMenuButtonColor = "#EEF0FF",
   changeMenuColorOnOpen = true,
   accentColor = "#4F6BED",
-  isFixed = false,
-  floatingHeader = false,
   closeOnClickAway = true,
   onMenuOpen,
   onMenuClose,
@@ -440,11 +435,7 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
 
   return (
     <div
-      className={`sm-scope z-40 ${
-        isFixed
-          ? "fixed top-0 left-0 w-screen h-screen overflow-hidden pointer-events-none"
-          : "w-full h-full"
-      }`}
+      className="sm-scope z-40 h-full w-full"
     >
       <div
         className={
@@ -482,7 +473,7 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
         </div>
 
         <header
-          className={`staggered-menu-header ${floatingHeader ? "glass-pill sm-header-floating" : ""} absolute top-0 left-0 w-full flex items-center justify-between  pointer-events-none z-20`}
+          className="staggered-menu-header glass-pill"
           aria-label="Main navigation header"
         >
           <div
@@ -617,8 +608,7 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
 
       <style>{`
 .sm-scope .staggered-menu-wrapper { position: relative; width: 100%; height: 100%; z-index: 40; pointer-events: none; }
-.sm-scope .staggered-menu-header { position: absolute; top: 0; left: 0; width: 100%; display: flex; align-items: center; justify-content: space-between; padding: 1.1em 1.5em; background: rgba(255,255,255,0.88); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); pointer-events: none; z-index: 20; }
-.sm-scope .staggered-menu-header.sm-header-floating { top: 12px; left: 12px; width: calc(100% - 24px); padding: 0.7em 1.25em 0.7em 0.9em; background: rgba(255,255,255,0.68); backdrop-filter: blur(18px) saturate(1.5); -webkit-backdrop-filter: blur(18px) saturate(1.5); }
+.sm-scope .staggered-menu-header { position: absolute; top: 12px; left: 12px; width: calc(100% - 24px); display: flex; align-items: center; justify-content: space-between; padding: 0.7em 1.25em 0.7em 0.9em; background: rgba(255,255,255,0.68); pointer-events: none; z-index: 20; }
 .sm-scope .staggered-menu-header > * { pointer-events: auto; }
 .sm-scope .sm-logo { display: flex; align-items: center; user-select: none; }
 .sm-scope .sm-toggle { position: relative; display: inline-flex; align-items: center; gap: 0.4rem; background: transparent; border: none; cursor: pointer; color: #121A3E; font-weight: 500; line-height: 1; overflow: visible; }
