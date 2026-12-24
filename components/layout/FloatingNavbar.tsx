@@ -15,11 +15,12 @@ const MENU_ITEMS = NAV_LINKS.map((l) => ({
 const FOCUS =
   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4563EA]";
 
+// Belongs to the hero: it scrolls away with the page instead of following it
 export default function FloatingNavbar() {
   return (
     <>
       <header
-        className="pointer-events-none fixed inset-x-0 top-4 z-50 hidden lg:block"
+        className="pointer-events-none absolute inset-x-0 top-4 z-50 hidden lg:block"
         style={{ fontFamily: "'Manrope', sans-serif" }}
       >
         <nav className="relative mx-auto flex h-[52px] max-w-[1240px] items-stretch justify-between px-8 *:pointer-events-auto">
@@ -62,10 +63,9 @@ export default function FloatingNavbar() {
         </nav>
       </header>
 
-      <div className="lg:hidden">
+      <div className="pointer-events-none absolute inset-x-0 top-0 z-50 h-svh overflow-hidden lg:hidden">
         <StaggeredMenu
           position="right"
-          isFixed
           floatingHeader
           items={MENU_ITEMS}
           colors={["#1B2352", "#4F6BED"]}

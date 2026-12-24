@@ -442,7 +442,7 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
     <div
       className={`sm-scope z-40 ${
         isFixed
-          ? "fixed top-0 left-0 w-screen h-screen overflow-hidden"
+          ? "fixed top-0 left-0 w-screen h-screen overflow-hidden pointer-events-none"
           : "w-full h-full"
       }`}
     >
