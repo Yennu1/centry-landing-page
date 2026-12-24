@@ -40,13 +40,13 @@ export default function Navbar() {
   return (
     <>
       {/* ─────────── DESKTOP NAVBAR ─────────── */}
-      <header className="fixed top-0 left-0 right-0 z-50 hidden md:block">
+      <header className="fixed top-0 left-0 right-0 z-50 hidden lg:block">
         <div className="relative">
-          {/* Solid deep-navy bar that slides in on scroll */}
+          {/* Frosted white bar that slides in on scroll */}
           <motion.div
             aria-hidden
-            className="absolute inset-0 border-b border-white/[0.06]"
-            style={{ background: "#0B0F1C", transformOrigin: "top" }}
+            className="absolute inset-0 border-b border-[#121A3E]/[0.08] backdrop-blur-xl"
+            style={{ background: "rgba(255,255,255,0.88)", transformOrigin: "top" }}
             initial={false}
             animate={{
               opacity: scrolled ? 1 : 0,
@@ -62,7 +62,7 @@ export default function Navbar() {
           >
             {/* Logo — left */}
             <Link href="/" aria-label="Centry home" className="shrink-0">
-              <CentryLogo size="md" />
+              <CentryLogo size="md" tone="brand" />
             </Link>
 
             {/* Nav links — centered across the middle */}
@@ -76,8 +76,8 @@ export default function Navbar() {
                   <Link
                     href={link.href}
                     onMouseEnter={() => setHoveredLink(link.href)}
-                    className="relative text-[#9CA3C4] hover:text-[#EEF0FF] transition-colors duration-200"
-                    style={{ fontFamily: "'Montserrat', sans-serif", fontSize: "0.86rem", fontWeight: 500, padding: "8px 14px" }}
+                    className="relative text-[#4A5273] hover:text-[#121A3E] transition-colors duration-200"
+                    style={{ fontFamily: "'Manrope', sans-serif", fontSize: "0.86rem", fontWeight: 500, padding: "8px 14px" }}
                   >
                     {link.label}
                     <AnimatePresence>
@@ -85,7 +85,7 @@ export default function Navbar() {
                         <motion.span
                           layoutId="nav-hover-underline"
                           className="absolute left-3 right-3 rounded-full bg-[#4F6BED]"
-                          style={{ bottom: "1px", height: "2px", boxShadow: "0 0 10px rgba(79,107,237,0.7)" }}
+                          style={{ bottom: "1px", height: "2px" }}
                           initial={{ opacity: 0 }}
                           animate={{ opacity: 1 }}
                           exit={{ opacity: 0 }}
@@ -102,8 +102,8 @@ export default function Navbar() {
             <div className="flex items-center shrink-0" style={{ gap: "8px", marginLeft: "auto" }}>
               <Link
                 href="https://app.centrycms.com"
-                className="text-[#C7CCE8] hover:text-[#EEF0FF] transition-colors duration-200"
-                style={{ fontFamily: "'Montserrat', sans-serif", fontSize: "0.8rem", fontWeight: 500, padding: "6px 12px" }}
+                className="text-[#121A3E] hover:text-[#3F59D6] transition-colors duration-200"
+                style={{ fontFamily: "'Manrope', sans-serif", fontSize: "0.8rem", fontWeight: 500, padding: "6px 12px" }}
               >
                 Sign In
               </Link>
@@ -111,11 +111,11 @@ export default function Navbar() {
                 href="https://app.centrycms.com"
                 className="text-white transition-colors duration-200"
                 style={{
-                  fontFamily: "'Montserrat', sans-serif",
+                  fontFamily: "'Manrope', sans-serif",
                   fontSize: "0.8rem",
                   fontWeight: 600,
                   padding: "7px 16px",
-                  borderRadius: "9px",
+                  borderRadius: "999px",
                   background: "#4F6BED",
                 }}
               >
@@ -127,7 +127,7 @@ export default function Navbar() {
       </header>
 
       {/* ─────────── MOBILE NAVBAR (StaggeredMenu) ─────────── */}
-      <div className="md:hidden">
+      <div className="lg:hidden">
         <StaggeredMenu
           position="right"
           isFixed
@@ -136,10 +136,9 @@ export default function Navbar() {
           displayItemNumbering
           colors={["#1B2352", "#4F6BED"]}
           accentColor="#4F6BED"
-          menuButtonColor="#EEF0FF"
-          openMenuButtonColor="#EEF0FF"
+          menuButtonColor="#121A3E"
+          openMenuButtonColor="#121A3E"
           changeMenuColorOnOpen
-          logoUrl="/images/centry-logo-mark.png"
         />
       </div>
     </>

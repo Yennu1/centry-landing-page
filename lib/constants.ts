@@ -10,20 +10,6 @@ export const NAV_LINKS = [
 ] as const;
 
 // ─────────────────────────────────────────
-// HERO TYPEWRITER PHRASES
-// ─────────────────────────────────────────
-export const HERO_PHRASES = [
-  "not your spreadsheets.",
-  "at your fingertips.",
-  "the modern way.",
-  "the convenient way.",
-  "the smarter way.",
-  "from anywhere.",
-  "like a pro.",
-  "where faith meets tech.",
-] as const;
-
-// ─────────────────────────────────────────
 // FEATURES — WHO CENTRY EMPOWERS
 // ─────────────────────────────────────────
 export const EMPOWER_CARDS = [
